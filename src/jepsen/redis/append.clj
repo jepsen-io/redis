@@ -1,6 +1,7 @@
 (ns jepsen.redis.append
   "Tests for transactional list append."
-  (:require [clojure.tools.logging :refer [info warn]]
+  (:require [clj-commons.slingshot :refer [try+ throw+]]
+            [clojure.tools.logging :refer [info warn]]
             [clojure.pprint :refer [pprint]]
             [elle.core :as elle]
             [jepsen [checker :as checker]
@@ -10,8 +11,7 @@
             [jepsen.checker.timeline :as timeline]
             [jepsen.tests.cycle.append :as append]
             [jepsen.redis [client :as rc]]
-            [taoensso.carmine :as car :refer [wcar]]
-            [slingshot.slingshot :refer [try+ throw+]]))
+            [taoensso.carmine :as car :refer [wcar]]))
 
 (defn apply-mop!
   "Executes a micro-operation against a Carmine connection. This gets used in

@@ -1,6 +1,7 @@
 (ns jepsen.redis.db.raft
   "Database automation for the RedisRaft replicated Redis setup. RedisRaft looks to no longer be maintained in 2026, but I'm setting this aside in case we want to try dusting it off later."
   (:require [taoensso.carmine :as car :refer [wcar]]
+            [clj-commons.slingshot :refer [try+ throw+]]
             [clojure.java [io :as io]
                           [shell :as shell]]
             [clojure [pprint :refer [pprint]]
@@ -14,8 +15,7 @@
             [jepsen.control [net :as cn]
                             [util :as cu]]
             [jepsen.redis [client :as rc]]
-            [jepsen.os.debian :as debian]
-            [slingshot.slingshot :refer [try+ throw+]]))
+            [jepsen.os.debian :as debian]))
 
 (def build-dir
   "A remote directory for us to clone projects and compile them."

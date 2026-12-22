@@ -1,8 +1,8 @@
 (ns jepsen.redis.client
   "Helper functions for working with Carmine, our redis client."
   (:require [clojure.tools.logging :refer [info warn]]
+            [clj-commons.slingshot :refer [try+ throw+]]
             [jepsen.util :refer [await-fn]]
-            [slingshot.slingshot :refer [try+ throw+]]
             [taoensso.carmine :as car :refer [wcar]]
             [taoensso.carmine [connections :as conn]]))
 
